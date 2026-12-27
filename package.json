@@ -1,0 +1,21 @@
+{
+  "name": "juego-planeacion-inteligente-opus",
+  "private": true,
+  "version": "2.9.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node herramientas/empaquetar.mjs",
+    "probar": "node pruebas/reglas.ts && node pruebas/agarre.ts && node pruebas/laser.ts && node pruebas/recorrido.ts"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^6.0.0",
+    "@fontsource/jetbrains-mono": "^6.0.0",
+    "@fontsource/space-grotesk": "^6.0.0",
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}

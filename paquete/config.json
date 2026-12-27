@@ -1,0 +1,157 @@
+{
+  "negocio": "Planeación Inteligente",
+  "presentacion": "Guía a nuestro robot por 10 niveles, uno por servicio, y descubre el Plan de los Ganadores.",
+  "niveles": [
+    "Community manager",
+    "Creativos para anuncios",
+    "Edición de videos",
+    "Campañas publicitarias",
+    "Páginas web",
+    "Posicionamiento SEO",
+    "Embudos de venta",
+    "Email marketing",
+    "IA y chatbots",
+    "Automatización de tareas"
+  ],
+  "pistas": [
+    "Mantén pulsado el salto para llegar más alto.",
+    "Si caes junto a una pared, el robot se agarra solo: salta para trepar.",
+    "Cae encima de los errores para vencerlos.",
+    "Los trampolines te llevan a la azotea.",
+    "Mantén el salto bajo una plataforma y el robot se sube a ella.",
+    "Recoge el láser y dispara con F. En el teléfono, toca el rayo.",
+    "Los enemigos con casco aguantan 3 disparos.",
+    "El robot cazador cae con 5 disparos. Sáltalo, dispárale por la espalda y, si huye, síguelo.",
+    "Busca el escudo de IA en el camino alto.",
+    "El reto final: todo lo que aprendiste."
+  ],
+  "textos": [
+    {
+      "titulo": "Community manager",
+      "texto": "Administramos tus redes sociales y atendemos a tu comunidad."
+    },
+    {
+      "titulo": "Creativos para anuncios",
+      "texto": "Creamos tus video ads y diseños que llaman la atención."
+    },
+    {
+      "titulo": "Edición de videos",
+      "texto": "Convertimos tus grabaciones en videos listos para publicar."
+    },
+    {
+      "titulo": "Campañas publicitarias",
+      "texto": "Creamos tus anuncios en Meta Ads, Google Ads y TikTok Ads."
+    },
+    {
+      "titulo": "Desarrollo de páginas web",
+      "texto": "Creamos la página de tu negocio, adaptada a celular."
+    },
+    {
+      "titulo": "Posicionamiento SEO",
+      "texto": "Ayudamos a que tus clientes te encuentren en Google."
+    },
+    {
+      "titulo": "Embudos de venta y leads",
+      "texto": "Convertimos visitas en clientes potenciales."
+    },
+    {
+      "titulo": "Email marketing",
+      "texto": "Correos que mantienen el contacto con tus clientes."
+    },
+    {
+      "titulo": "IA y chatbots",
+      "texto": "Automatizamos respuestas y atención las 24 horas."
+    },
+    {
+      "titulo": "Automatización de tareas",
+      "texto": "Sistemas para tus tareas diarias, semanales, quincenales y mensuales. Ahorra tiempo para lo importante."
+    },
+    {
+      "titulo": "Planeación Inteligente",
+      "texto": "Menos tiempo, menos costos, más ganancias."
+    },
+    {
+      "titulo": "Contáctanos",
+      "texto": "Tel. 961 326 1477 · joseant2275@gmail.com · TikTok @jafloresmtzugc · Tapachula, Chiapas."
+    }
+  ],
+  "contacto": {
+    "whatsapp": "https://wa.me/529613261477?text=Hola%2C%20jugu%C3%A9%20su%20videojuego%20y%20quiero%20informaci%C3%B3n",
+    "tiktok": "https://www.tiktok.com/@jafloresmtzugc",
+    "cierre": "Automatiza lo repetitivo y dedica tu tiempo a hacer crecer tu negocio.",
+    "invitacion": "Agencia de Marketing Digital e Inteligencia Artificial. Agenda una cita con nosotros para realizarte una auditoría de tu negocio."
+  },
+  "reglas": {
+    "vidas": 5,
+    "vidasMax": 7,
+    "inmunidad": 8,
+    "puntosMoneda": 10,
+    "puntosEnemigo": 50,
+    "balas": 12
+  },
+  "agarres": [
+    5,
+    5,
+    5,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3
+  ],
+  "animos": [
+    "¡Todo gran negocio empieza con un paso!",
+    "¡Vas muy bien, sigue así!",
+    "¡Los que insisten llegan lejos!",
+    "¡Ya le agarraste el ritmo!",
+    "¡Vas a la mitad, no te detengas!",
+    "¡Muy pocos llegan hasta aquí!",
+    "¡Esto ya es de campeones!",
+    "¡La meta está cerca, no la sueltes!",
+    "¡Ya casi lo tienes!",
+    "¡El último reto es tuyo!"
+  ],
+  "animoPerder": "¡Estuviste cerca! Cada intento te enseña algo. Te faltan {faltan} para descubrir el Plan de los Ganadores.",
+  "plan": {
+    "nombre": "el Plan de los Ganadores",
+    "entrada": "Hoy la gente busca, compara y compra desde su celular. Muchos negocios pequeños y pymes aún no aprovechan la inteligencia artificial ni el marketing digital: falta tiempo, falta información o nadie les ha mostrado cómo.",
+    "secreto": "El secreto no es usar más herramientas. Es entender primero cómo funciona tu negocio y luego usar la IA donde de verdad hace falta.",
+    "areas": [
+      "Auditar: conocer cómo trabajas hoy, paso a paso.",
+      "Descubrir: encontrar las áreas de oportunidad en tus procesos.",
+      "Aplicar: elegir la IA y el marketing digital adecuados para cada una."
+    ],
+    "paso": "Todo empieza con una auditoría de tu negocio. ¡Y tú ya ganaste la tuya!",
+    "boton": "Reclamar mi auditoría gratis"
+  },
+  "pancartas": {
+    "agencia": "Agencia de Marketing Digital e IA",
+    "frases": [
+      "Agenda tu auditoría",
+      "Creativos que llaman la atención",
+      "Edición de videos para tu negocio",
+      "Agenda tu auditoría",
+      "Tu página web, adaptada a celular",
+      "Que te encuentren en Google",
+      "De visitas a clientes potenciales",
+      "Tu mensaje llega a tus clientes",
+      "Chatbots que atienden 24 horas",
+      "Agenda tu auditoría"
+    ]
+  },
+  "premio": {
+    "titulo": "¡Ganaste una auditoría gratis!",
+    "texto": "Es tu premio por completar los 10 niveles. Así funciona:",
+    "condiciones": [
+      "Gratis: la auditoría de tu negocio y un resumen con los 3 problemas principales.",
+      "Opcional: el informe completo con el plan de acción tiene costo. Te decimos el precio antes y tú decides.",
+      "Si nosotros te implementamos las soluciones, el informe completo no te cuesta."
+    ],
+    "boton": "Reclamar por WhatsApp",
+    "mensaje": "Hola, terminé los 10 niveles del videojuego de Planeación Inteligente y quiero mi auditoría gratis.\n\nNombre: {nombre}\nNegocio: {empresa}\nPuntos: {puntos}",
+    "uso": "Usaremos tu nombre y el de tu negocio solo para contactarte por esta auditoría. Nos llegan cuando envías el mensaje; antes de eso, solo se guardan en este aparato.",
+    "privacidad": "https://jafloresmtz.github.io/planeacion-inteligente/privacidad.html"
+  }
+}

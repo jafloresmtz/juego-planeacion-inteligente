@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#061A33">
+<meta name="description" content="Soluciones de IA que transforman tu negocio. Juega 10 niveles con nuestro robot.">
+<title>Planeación Inteligente</title>
+<link rel="icon" href="./icono.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Planeación Inteligente: el videojuego">
+<meta property="og:description" content="Guía a nuestro robot por 10 niveles y descubre el Plan de los Ganadores.">
+<meta property="og:url" content="https://jafloresmtz.github.io/juego-planeacion-inteligente/">
+<meta property="og:image" content="https://jafloresmtz.github.io/juego-planeacion-inteligente/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script src="./paquete.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; overflow: hidden; background: #04101F; color: #EAF6FA; font: 16px/1.5 Inter, system-ui, sans-serif; }
+  body { touch-action: none; user-select: none; -webkit-user-select: none; }
+  button, a { font-family: inherit; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid #FFC145; outline-offset: 2px; }
+  #juego { position: fixed; inset: 0; }
+  #iris { position: fixed; top: 50%; left: 50%; z-index: 2; border-radius: 50%; box-shadow: 0 0 0 200vmax #061A33; transform: translate(-50%, -50%); pointer-events: none; }
+
+  #panel { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; padding: 14px; background: rgba(4,16,31,.62); }
+  .tarjeta { width: min(600px, 100%); max-height: 100%; overflow: auto; padding: 22px 26px 14px; text-align: center; background: linear-gradient(#0E2F54, #071C36); border: 2px solid #19D6DA; border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.45); touch-action: pan-y; }
+  #logo { display: block; width: min(290px, 74%); margin: 0 auto 12px; padding: 8px 12px; background: #fff; border-radius: 12px; }
+  h1 { font: 700 27px/1.15 'Space Grotesk', system-ui, sans-serif; }
+  #texto { margin-top: 8px; color: #C3DAE6; }
+  #estrellas { display: flex; justify-content: center; gap: 8px; margin: 10px 0 4px; font-size: 46px; line-height: 1; color: #2B4A6B; }
+  #estrellas .si { color: #FFC145; animation: salta .45s cubic-bezier(.3,1.7,.5,1) backwards; }
+  @keyframes salta { from { transform: scale(0) rotate(-40deg); } }
+  @media (prefers-reduced-motion: reduce) { #estrellas .si { animation: none; } }
+
+  #mapa { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+  #mapa button { padding: 7px 2px 5px; color: #EAF6FA; background: #14426F; border: 2px solid #2A6A9C; border-radius: 12px; cursor: pointer; }
+  #mapa button b { display: block; font: 700 20px/1.1 'Space Grotesk', system-ui, sans-serif; }
+  #mapa button span { display: block; font-size: 14px; line-height: 1.2; letter-spacing: 1px; color: #FFC145; }
+  #mapa button:disabled { color: #7F9DB5; background: #0B2747; border-color: #1B3E61; cursor: default; }
+  #mapa button.elegido { background: #0A7F87; border-color: #19D6DA; }
+
+  /* Controles en la pantalla principal: teclado o táctil según el aparato */
+  #controles { margin-top: 12px; } .teclas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin: 0; padding: 0; list-style: none; text-align: left; font-size: 14.5px; line-height: 1.3; color: #EAF6FA; }
+  .teclas li { display: flex; align-items: center; gap: 9px; } .teclas span { flex: none; display: flex; gap: 4px; min-width: 66px; justify-content: flex-end; }
+  .teclas small { font-size: 13px; color: #FFC145; }
+  kbd { display: grid; place-items: center; min-width: 28px; height: 26px; padding: 0 7px; font: 700 13px/1 Inter, system-ui, sans-serif; color: #061A33; background: #EAF6FA; border-radius: 6px; box-shadow: 0 3px 0 #7F9DB5; }
+  .teclas svg { width: 27px; height: 27px; padding: 5px; fill: #EAF6FA; background: #14426F; border: 2px solid #7F9DB5; border-radius: 50%; }
+  .teclas.dedos, body.tactiles .teclas.fisicas { display: none; } body.tactiles .teclas.dedos { display: grid; }
+  .acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+  .boton { padding: 11px 24px; font-weight: 700; font-size: 17px; color: #04182E; background: #19D6DA; border: 0; border-radius: 12px; text-decoration: none; cursor: pointer; }
+  .boton:hover { background: #5FEDEF; }
+  .boton.otro { color: #EAF6FA; background: transparent; box-shadow: inset 0 0 0 2px #2A6A9C; }
+  .boton.wa { color: #fff; background: #137A45; }
+  #contacto { margin-top: 12px; }
+  #cierre { font-weight: 600; }
+  #qr { display: block; width: min(164px, 40vh); margin: 10px auto 6px; border-radius: 10px; image-rendering: pixelated; }
+  #contacto small { color: #C3DAE6; font-size: 14px; }
+  /* Cofre y pergamino del final */
+  #cofre { display: block; width: min(420px, 86vw, 100vh); cursor: pointer; }
+  #cofre svg { display: block; width: 100%; overflow: visible; }
+  #cofre .tapa { transform-origin: 200px 190px; animation: abre .7s .9s cubic-bezier(.3,1.5,.5,1) both; }
+  #cofre .caja { transform-origin: 200px 320px; animation: tiembla .8s both; }
+  #cofre .luz { transform-origin: 200px 200px; animation: luz 1.2s 1.1s both; }
+  #cofre .rollo { animation: asoma 1.1s 1.5s cubic-bezier(.25,1.2,.4,1) both; }
+  @keyframes tiembla { 20%, 60% { transform: rotate(-2.5deg); } 40%, 80% { transform: rotate(2.5deg); } }
+  @keyframes abre { from { transform: none; } to { transform: translateY(-34px) scaleY(.62); } }
+  @keyframes luz { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+  @keyframes asoma { from { transform: translateY(80px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-70px); } }
+  /* Papiro antiguo: hoja gastada enrollada en dos varas con remates dorados */
+  #panel:has(.pergamino) { overflow: auto; align-items: safe center; touch-action: pan-y; }
+  .tarjeta.pergamino { --rollo: 36px; --orilla: 30px; position: relative; isolation: isolate; width: min(720px, 100%); max-height: none; overflow: visible; padding: calc(var(--rollo) + 34px) 74px calc(var(--rollo) + 32px); color: #3A2410; background: none; border: 0; border-radius: 0; box-shadow: none; font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif; }
+  .tarjeta:not(.pergamino) > :is(.hoja, .rodillo, .sello) { display: none; }
+  .hoja { position: absolute; z-index: -1; inset: calc(var(--rollo) / 2) var(--orilla); clip-path: polygon(0.20% 0.0%,0.70% 2.9%,0.66% 5.9%,0.09% 8.8%,1.07% 11.8%,0.82% 14.7%,0.52% 17.6%,1.12% 20.6%,0.15% 23.5%,0.45% 26.5%,0.48% 29.4%,0.08% 32.4%,0.56% 35.3%,0.59% 38.2%,0.91% 41.2%,0.68% 44.1%,0.37% 47.1%,0.54% 50.0%,0.64% 52.9%,0.99% 55.9%,0.77% 58.8%,0.75% 61.8%,2.33% 64.7%,0.08% 67.6%,1.29% 70.6%,0.50% 73.5%,0.60% 76.5%,0.08% 79.4%,0.32% 82.4%,0.20% 85.3%,1.15% 88.2%,0.69% 91.2%,1.15% 94.1%,0.23% 97.1%,0.63% 100.0%,99.23% 100.0%,99.43% 97.1%,98.75% 94.1%,99.46% 91.2%,98.93% 88.2%,99.42% 85.3%,99.03% 82.4%,98.10% 79.4%,99.58% 76.5%,99.13% 73.5%,98.93% 70.6%,99.09% 67.6%,99.38% 64.7%,99.41% 61.8%,99.10% 58.8%,99.26% 55.9%,99.90% 52.9%,98.13% 50.0%,98.73% 47.1%,98.86% 44.1%,99.68% 41.2%,99.61% 38.2%,99.59% 35.3%,99.49% 32.4%,99.29% 29.4%,99.24% 26.5%,99.24% 23.5%,99.28% 20.6%,98.73% 17.6%,98.77% 14.7%,99.84% 11.8%,99.88% 8.8%,99.91% 5.9%,99.10% 2.9%,99.15% 0.0%);
+    background: radial-gradient(ellipse 34% 20% at 12% 24%, rgba(133,84,30,.3), transparent), radial-gradient(ellipse 26% 16% at 90% 70%, rgba(133,84,30,.32), transparent), radial-gradient(ellipse 20% 12% at 66% 10%, rgba(133,84,30,.2), transparent),
+      linear-gradient(90deg, rgba(96,55,16,.6), transparent 7%, transparent 93%, rgba(96,55,16,.6)), linear-gradient(rgba(70,38,8,.55), transparent 9%, transparent 91%, rgba(70,38,8,.55)),
+      repeating-linear-gradient(90.4deg, rgba(120,78,30,.05) 0 2px, transparent 2px 9px, rgba(255,246,214,.1) 9px 13px, transparent 13px 23px), repeating-linear-gradient(89.7deg, rgba(120,78,30,.06) 0 1px, transparent 1px 17px), repeating-linear-gradient(180.3deg, rgba(120,78,30,.13) 0 1px, transparent 1px 3px, rgba(255,246,214,.17) 3px 5px, transparent 5px 7px), repeating-linear-gradient(179.8deg, rgba(110,68,22,.1) 0 2px, transparent 2px 13px), #E3C68B; }
+  .hoja::before, .hoja::after { content: ''; position: absolute; left: 30px; right: 30px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Cpath d='M0 14.500H24V2H8V10H17V6.500' fill='none' stroke='%238A3B1C' stroke-width='2.400'/%3E%3Cpath d='M24 14.500H28' stroke='%238A3B1C' stroke-width='2.400'/%3E%3C/svg%3E") center / 28px 16px repeat-x; opacity: .8; }
+  .hoja::before { top: calc(var(--rollo) / 2 + 9px); } .hoja::after { bottom: calc(var(--rollo) / 2 + 9px); transform: scaleY(-1); }
+  .rodillo { position: absolute; z-index: 1; left: 22px; right: 22px; height: var(--rollo); border: 2px solid #4A2A0C; border-radius: 7px; background: repeating-linear-gradient(90deg, rgba(90,52,14,.14) 0 1px, transparent 1px 7px), linear-gradient(#9C6F34, #EBD09A 30%, #D9B777 55%, #7D5321); box-shadow: 0 5px 10px rgba(40,20,4,.4); }
+  .rodillo::before, .rodillo::after { content: ''; position: absolute; top: 15%; bottom: 15%; width: 24px; border: 2px solid #4A2A0C; background: linear-gradient(#8A5A12, #FFE08A 32%, #E8B64C 55%, #7E4F0E); }
+  .rodillo::before { right: 100%; border-radius: 12px 3px 3px 12px; } .rodillo::after { left: 100%; border-radius: 3px 12px 12px 3px; }
+  .rodillo.alto { top: 0; } .rodillo.bajo { bottom: 0; }
+  .sello { position: absolute; z-index: 1; right: 62px; bottom: calc(var(--rollo) + 34px); display: grid; place-items: center; width: 68px; height: 68px; font: 700 23px/1 'Palatino Linotype', Palatino, Georgia, serif; letter-spacing: 1px; color: #6E0F16; text-shadow: 0 1px rgba(255,190,180,.55); background: radial-gradient(circle at 38% 32%, #E8505A, #B31F2B 60%, #7E121B); border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%; box-shadow: inset 0 0 0 8px rgba(110,15,22,.25), 0 3px 6px rgba(50,20,5,.45); transform: rotate(-9deg); }
+  .pergamino.extender { animation: extiende 1.3s cubic-bezier(.4,.1,.3,1) both; }
+  .pergamino.extender .alto { animation: sube 1.3s cubic-bezier(.4,.1,.3,1) both; } .pergamino.extender .bajo { animation: bajar 1.3s cubic-bezier(.4,.1,.3,1) both; }
+  .pergamino.extender .sello { animation: sella .35s 1.35s cubic-bezier(.3,1.6,.5,1) both; }
+  @keyframes extiende { from { clip-path: inset(calc(50% - var(--rollo)) -10px); } to { clip-path: inset(0 -10px); } }
+  @keyframes sube { from { top: calc(50% - var(--rollo)); } to { top: 0; } }
+  @keyframes bajar { from { bottom: calc(50% - var(--rollo)); } to { bottom: 0; } }
+  @keyframes sella { from { opacity: 0; transform: rotate(-9deg) scale(1.9); } }
+  .pergamino h1 { font-family: inherit; text-transform: uppercase; letter-spacing: .07em; font-size: 25px; color: #7A2A12; } .pergamino .firma { color: #5F4117; margin-top: 10px; }
+  .pergamino .boton { font-family: Inter, system-ui, sans-serif; } .pergamino #jugar { color: #FBEFD0; background: #5A3514; } .pergamino #jugar:hover { background: #7A4A1E; }
+  .pergamino .boton.otro { color: #4A2D0E; box-shadow: inset 0 0 0 2px #9A6A2C; }
+  @media (min-width: 561px) { .pergamino .acciones { padding-right: 78px; } } /* sitio para el sello */
+  #plan { margin-top: 8px; text-align: left; font-size: 16px; line-height: 1.45; }
+  #plan p { margin-top: 7px; } #plan .secreto { font-weight: 700; font-size: 17.5px; color: #7A2A12; } #plan .paso { font-weight: 700; }
+  #plan ul { margin: 7px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+  #plan li { padding-left: 24px; position: relative; } #plan li::before { content: '✦'; position: absolute; left: 4px; color: #8A3B1C; }
+  /* Premio: auditoría gratis */
+  .tarjeta:has(#premio:not([hidden])) { width: min(740px, 100%); }
+  @media (max-height: 680px) { .tarjeta:has(#premio:not([hidden])) { padding-top: 16px; padding-bottom: 10px; } .tarjeta:has(#premio:not([hidden])) .acciones { margin-top: 10px; } }
+  #premio { margin-top: 12px; text-align: left; }
+  #condiciones { display: grid; gap: 5px; margin: 0 0 12px; padding: 0; list-style: none; color: #EAF6FA; }
+  #condiciones li { position: relative; padding-left: 26px; } #condiciones li::before { content: '✓'; position: absolute; left: 4px; font-weight: 700; color: #FFC145; }
+  .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .campos label { display: block; font-weight: 600; }
+  .campos input { display: block; width: 100%; margin-top: 4px; padding: 11px 12px; font: 500 16px Inter, system-ui, sans-serif; color: #061A33; background: #fff; border: 2px solid #2A6A9C; border-radius: 10px; user-select: text; -webkit-user-select: text; touch-action: auto; }
+  .campos input[aria-invalid="true"] { border-color: #FF8A94; }
+  #aviso { min-height: 1.5em; margin-top: 8px; font-weight: 600; color: #FFB3BA; } #aviso.bien { color: #7FF3F0; }
+  #premio .boton { display: block; width: 100%; } #privacidad { display: block; margin-top: 8px; font-size: 14px; line-height: 1.4; color: #C3DAE6; } #privacidad a { color: #7FF3F0; }
+  @media (max-width: 560px) { .campos { grid-template-columns: 1fr; } }
+  .firma { display: block; margin-top: 14px; font: 12px 'JetBrains Mono', Consolas, monospace; color: #8FB0C4; }
+
+  /* Pantalla final en dos columnas para que quepa sin desplazar */
+  @media (min-width: 640px) {
+    .tarjeta.final { display: grid; grid-template-columns: 1fr 1fr; align-content: center; column-gap: 24px; width: min(760px, 100%); }
+    .tarjeta.final > * { grid-column: 1; }
+    .tarjeta.final > #contacto { grid-column: 2; grid-row: 1 / span 7; align-self: center; margin-top: 0; }
+  }
+  /* Portátiles: la pantalla principal cabe sin desplazar */
+  @media (min-width: 640px) and (min-height: 451px) and (max-height: 700px) {
+    .tarjeta:has(#mapa:not([hidden])) { width: min(760px, 100%); padding-top: 16px; } .tarjeta:has(#mapa:not([hidden])) #logo { width: 230px; margin-bottom: 8px; }
+    #mapa { grid-template-columns: repeat(10, 1fr); gap: 6px; } #mapa button span { font-size: 12px; letter-spacing: 0; }
+  }
+  @media (max-width: 480px) { h1 { font-size: 22px; } .boton.otro { padding: 10px 13px; font-size: 15px; } .tarjeta:has(#mapa:not([hidden])) { padding-top: 48px; } .tarjeta:has(#mapa:not([hidden])) #logo { width: 54%; margin-bottom: 8px; } .teclas { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .tarjeta.pergamino { --rollo: 28px; --orilla: 12px; padding: calc(var(--rollo) + 28px) 34px calc(var(--rollo) + 28px); } .rodillo { left: 12px; right: 12px; } .rodillo::before, .rodillo::after { width: 14px; } .hoja::before, .hoja::after { left: 18px; right: 18px; } .sello { display: none; } .pergamino h1 { font-size: 19px; } #plan { font-size: 14.5px; line-height: 1.36; } #plan .secreto { font-size: 15px; } .pergamino .acciones { margin-top: 10px; gap: 8px; } }
+  @media (max-height: 450px) {
+    .tarjeta { padding: 12px 18px 8px; }
+    #logo { width: 190px; margin-bottom: 6px; padding: 5px 8px; }
+    h1 { font-size: 21px; } #texto { margin-top: 4px; font-size: 14px; line-height: 1.4; } #estrellas { font-size: 32px; margin: 4px 0; }
+    .tarjeta:has(#mapa:not([hidden])) { width: min(700px, calc(100% - 110px)); } #controles { margin-top: 8px; } .teclas { gap: 3px 14px; font-size: 13px; } .teclas small { font-size: 12px; } .teclas svg { width: 23px; height: 23px; padding: 4px; }
+    #mapa { grid-template-columns: repeat(10, 1fr); gap: 5px; margin-top: 8px; } #mapa button b { font-size: 16px; } #mapa button span { font-size: 10px; letter-spacing: 0; }
+    .tarjeta.pergamino { --rollo: 24px; width: min(740px, calc(100% - 56px)); padding: calc(var(--rollo) + 17px) 62px calc(var(--rollo) + 15px); } .pergamino h1 { font-size: 18px; } .hoja::before, .hoja::after { height: 10px; background-size: 17.5px 10px; } .hoja::before { top: calc(var(--rollo) / 2 + 4px); } .hoja::after { bottom: calc(var(--rollo) / 2 + 4px); } .sello { width: 54px; height: 54px; font-size: 18px; right: 52px; bottom: calc(var(--rollo) + 20px); }
+    #plan { margin-top: 2px; font-size: 13.5px; line-height: 1.32; } #plan p, #plan ul { margin-top: 3px; } #plan ul { gap: 1px; } #plan .secreto { font-size: 14px; }
+    .pergamino .acciones { margin-top: 7px; } .pergamino .firma { margin-top: 5px; }
+    #premio { margin-top: 6px; } #condiciones { gap: 1px; margin-bottom: 6px; font-size: 14px; line-height: 1.35; } .campos label { font-size: 14px; } .campos input { padding: 7px 10px; margin-top: 2px; } #aviso { margin-top: 3px; font-size: 14px; } #privacidad { margin-top: 4px; font-size: 12.500px; }
+    .acciones { margin-top: 10px; } .boton { padding: 8px 18px; font-size: 15px; } .firma { margin-top: 7px; font-size: 10.5px; } #qr { width: 126px; }
+  }
+
+  .arriba { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 50%; z-index: 4; display: flex; gap: 8px; transform: translateX(-50%); }
+  /* En pantallas bajas, con un panel abierto, los botones se apartan para no tapar el título */
+  @media (max-height: 450px) { .arriba:has(~ #panel:not([hidden])) { left: auto; right: max(4px, env(safe-area-inset-right)); flex-direction: column; transform: none; } }
+  .arriba:has(~ #panel:not([hidden]) #premio:not([hidden])) { display: none; }
+  .arriba button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: #EAF6FA; background: rgba(6,26,51,.8); border: 2px solid rgba(25,214,218,.55); border-radius: 12px; cursor: pointer; }
+  .arriba svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .arriba [aria-pressed="false"] { color: #7F9DB5; } .arriba [aria-pressed="true"] .no { display: none; }
+
+  .tactil { position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 2; display: none; place-items: center; width: 84px; height: 84px; color: #EAF6FA; background: rgba(6,26,51,.5); border: 3px solid rgba(255,255,255,.6); border-radius: 50%; touch-action: none; }
+  .tactil svg { width: 38px; height: 38px; fill: currentColor; } .tactil:active { background: rgba(25,214,218,.6); }
+  body.tactiles .tactil { display: grid; }
+  #izq { left: max(16px, env(safe-area-inset-left)); } #der { left: calc(max(16px, env(safe-area-inset-left)) + 98px); } #salto { right: max(20px, env(safe-area-inset-right)); width: 104px; height: 104px; }
+  #laser { right: calc(max(20px, env(safe-area-inset-right)) + 118px); background: rgba(239,75,91,.55); } #laser.gastado { opacity: .4; }
+  #guarda { right: calc(max(20px, env(safe-area-inset-right)) + 134px); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 94px); width: 52px; height: 52px; } #guarda svg { width: 28px; height: 28px; } #guarda.dentro { background: rgba(25,214,218,.55); }
+  #salto.lista { background: #FFC145; border-color: #fff; color: #061A33; transform: scale(1.1); }
+  #invita { margin-top: 6px; font-size: 14px; line-height: 1.4; color: #C3DAE6; }
+  #girar { display: none; }
+  @media (orientation: portrait) and (pointer: coarse) { #girar { display: block; position: fixed; top: 70px; left: 16px; right: 16px; z-index: 2; text-align: center; } }
+</style>
+</head>
+<body>
+<div id="juego"></div>
+<div id="iris" hidden></div>
+<p id="girar">Gira el teléfono para jugar mejor</p>
+<button class="tactil" id="izq" type="button" aria-label="Izquierda"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg></button>
+<button class="tactil" id="der" type="button" aria-label="Derecha"><svg viewBox="0 0 24 24"><path d="m8 4 10 8-10 8z"/></svg></button>
+<button class="tactil" id="salto" type="button" aria-label="Saltar o trepar"><svg viewBox="0 0 24 24"><path d="M12 4 3 14h5v6h8v-6h5z"/></svg></button>
+<button class="tactil" id="laser" type="button" aria-label="Disparar el láser" hidden><svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h6.500L8.500 22 19 9.500h-7z"/></svg></button>
+<button class="tactil" id="guarda" type="button" aria-label="Guardar o sacar la pistola" hidden><svg viewBox="0 0 24 24"><path d="M3 6h17v5h-7l-1.500 3H9l-1.500 6H3.500L5.500 11H3z"/></svg></button>
+<div class="arriba">
+  <button id="pausa" type="button" aria-label="Pausa" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <button id="musica" type="button" aria-label="Música"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="no" d="M3 3l18 18"/></svg></button>
+  <button id="sonido" type="button" aria-label="Efectos de sonido"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12"/><path class="no" d="M3 3l18 18"/></svg></button>
+</div>
+<div id="panel">
+  <div id="cofre" role="img" aria-label="Un cofre se abre y sale un pergamino" hidden>
+    <svg viewBox="0 0 400 340" fill="none" stroke="#061A33" stroke-width="7" stroke-linejoin="round">
+      <defs><radialGradient id="g1"><stop stop-color="#FFF6C9"/><stop offset=".45" stop-color="#FFC145" stop-opacity=".6"/><stop offset="1" stop-color="#FFC145" stop-opacity="0"/></radialGradient>
+      <linearGradient id="g2" x2="0" y2="1"><stop stop-color="#C9803F"/><stop offset="1" stop-color="#7A4420"/></linearGradient></defs>
+      <circle class="luz" cx="200" cy="170" r="190" fill="url(#g1)" stroke="none"/>
+      <g class="caja">
+        <path d="M70 190h260v24H70z" fill="#2B1608"/>
+        <g class="tapa"><path d="M62 192v-22c0-52 40-74 138-74s138 22 138 74v22z" fill="url(#g2)"/><path d="M104 192v-84l30-9v93zM266 192V99l30 9v84z" fill="#FFC145"/></g>
+        <g class="rollo"><rect x="118" y="172" width="164" height="42" rx="8" fill="#F8E9C4"/><rect x="104" y="166" width="24" height="54" rx="10" fill="#D9AE68"/><rect x="272" y="166" width="24" height="54" rx="10" fill="#D9AE68"/><path d="M190 172h20v42h-20z" fill="#EF4B5B"/><circle cx="200" cy="193" r="15" fill="#EF4B5B"/></g>
+        <path d="M62 206h276v96c0 10-6 16-16 16H78c-10 0-16-6-16-16z" fill="url(#g2)"/><path d="M104 206h30v112h-30zM266 206h30v112h-30z" fill="#FFC145"/><path d="M66 232h272" stroke-width="5" stroke-opacity=".5"/>
+        <rect x="174" y="196" width="52" height="58" rx="9" fill="#FFC145"/><circle cx="200" cy="220" r="8" fill="#061A33"/><path d="M200 222v16" stroke-width="8" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+  <div class="tarjeta" role="dialog" aria-labelledby="titulo">
+    <i class="hoja"></i><i class="rodillo alto"></i><i class="rodillo bajo"></i><i class="sello" aria-hidden="true">PI</i>
+    <img id="logo" alt="Planeación Inteligente: menos tiempo, menos costos, más ganancias">
+    <h1 id="titulo">Cargando…</h1>
+    <div id="estrellas"></div>
+    <p id="texto"></p>
+    <div id="plan" hidden></div>
+    <form id="premio" novalidate hidden>
+      <ul id="condiciones"></ul>
+      <div class="campos">
+        <label>Tu nombre completo<input id="nombre" name="name" type="text" maxlength="80" autocomplete="name" autocapitalize="words" aria-describedby="aviso"></label>
+        <label>Nombre de tu negocio<input id="empresa" name="organization" type="text" maxlength="80" autocomplete="organization" aria-describedby="aviso"></label>
+      </div>
+      <p id="aviso" role="status"></p>
+      <button class="boton wa" id="reclamar" type="submit"></button>
+      <small id="privacidad"></small>
+    </form>
+    <div id="mapa"></div>
+    <div id="controles" hidden>
+      <ul class="teclas fisicas" aria-label="Teclas del juego">
+        <li><span><kbd>←</kbd><kbd>→</kbd></span>Moverte</li>
+        <li><span><kbd>F</kbd></span><div>Disparar <small>desde el nivel 6</small></div></li>
+        <li><span><kbd>Espacio</kbd></span>Saltar; dos veces, más alto</li>
+        <li><span><kbd>G</kbd></span>Guardar o sacar la pistola</li>
+        <li><span><kbd>↑</kbd></span>Trepar por la pared</li>
+        <li><span><kbd>P</kbd><kbd>M</kbd></span>Pausa y menú de inicio</li>
+      </ul>
+      <ul class="teclas dedos" aria-label="Botones del juego">
+        <li><span><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg><svg viewBox="0 0 24 24"><path d="m8 4 10 8-10 8z"/></svg></span>Moverte</li>
+        <li><span><svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h6.500L8.500 22 19 9.500h-7z"/></svg></span><div>Disparar <small>desde el nivel 6</small></div></li>
+        <li><span><svg viewBox="0 0 24 24"><path d="M12 4 3 14h5v6h8v-6h5z"/></svg></span>Saltar (dos veces, más alto) y trepar</li>
+        <li><span><svg viewBox="0 0 24 24"><path d="M3 6h17v5h-7l-1.500 3H9l-1.500 6H3.500L5.500 11H3z"/></svg></span>Guardar o sacar la pistola</li>
+      </ul>
+    </div>
+    <div id="contacto" hidden>
+      <p id="cierre"></p>
+      <p id="invita"></p>
+      <img id="qr" alt="Código QR de nuestro WhatsApp">
+      <small>Escanéalo y escríbenos por WhatsApp</small>
+      <div class="acciones">
+        <a class="boton wa" id="whatsapp" target="_blank" rel="noopener">Abrir WhatsApp</a>
+        <a class="boton otro" id="tiktok" target="_blank" rel="noopener">Ver TikTok</a>
+      </div>
+    </div>
+    <div class="acciones">
+      <button class="boton wa" id="agenda" type="button" hidden></button>
+      <button class="boton" id="jugar" type="button" hidden></button>
+      <button class="boton otro" id="volver" type="button" hidden></button>
+      <button class="boton otro" id="reiniciar" type="button" hidden></button>
+      <button class="boton otro" id="salir" type="button" hidden></button>
+    </div>
+    <small class="firma">JA · jafloresmtz · Soluciones que resuelven. · v2.9.1</small>
+  </div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

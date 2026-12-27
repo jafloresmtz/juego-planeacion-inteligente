@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba el juego de Planeación Inteligente</title>
+<meta name="description" content="Juega gratis en tu celular, tablet o computadora y cuéntanos qué falla.">
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Me ayudas a probar mi videojuego?">
+<meta property="og:description" content="Juega gratis en tu celular, tablet o computadora y cuéntame qué falla.">
+<meta property="og:url" content="https://jafloresmtz.github.io/juego-planeacion-inteligente/probar/">
+<meta property="og:image" content="https://jafloresmtz.github.io/juego-planeacion-inteligente/portada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #061A33; color: #EAF6FA; font: 17px/1.6 Inter, system-ui, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 28px 20px 36px; }
+  img { display: block; width: 100%; height: auto; border-radius: 14px; border: 2px solid #19D6DA; }
+  h1 { margin: 24px 0 8px; font: 700 clamp(28px, 7vw, 38px)/1.12 'Space Grotesk', system-ui, sans-serif; text-wrap: balance; }
+  h2 { margin: 34px 0 10px; font: 700 22px/1.2 'Space Grotesk', system-ui, sans-serif; }
+  p, li { color: #C3DAE6; } ul { padding-left: 22px; } li { margin: 5px 0; }
+  .boton { display: block; width: 100%; min-height: 52px; margin-top: 18px; padding: 13px 20px; border: 0; border-radius: 12px; background: #19D6DA; color: #04101F; font: 700 18px/1.3 Inter, system-ui, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+  .boton.wa { background: #147A45; color: #fff; }
+  :focus-visible { outline: 3px solid #FFC145; outline-offset: 2px; }
+  label { display: block; margin: 16px 0 6px; font-weight: 700; }
+  select, textarea { width: 100%; padding: 12px; border: 2px solid #2B5C80; border-radius: 10px; background: #0E2F54; color: #EAF6FA; font: inherit; }
+  textarea { min-height: 120px; resize: vertical; }
+  .nota { margin-top: 12px; font-size: 14.5px; } .aviso { min-height: 24px; margin-top: 10px; color: #FFC145; font-weight: 700; }
+  a { color: #7FF3F0; } footer { margin-top: 38px; text-align: center; color: #8FB0C4; font: 13px 'JetBrains Mono', Consolas, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../portada.jpg" width="1200" height="630" alt="Pantalla principal del videojuego, con el robot y los 10 niveles">
+  <h1>Ayúdame a probar este videojuego</h1>
+  <p>Es gratis y no instala nada. Juégalo en tu celular, tablet o computadora y cuéntame qué falla o qué se siente raro. Con unos 10 minutos ya me ayudas mucho.</p>
+  <a class="boton" href="../">Jugar ahora</a>
+  <p class="nota">En celular o tablet, gira la pantalla en horizontal. Tu avance se guarda en tu aparato.</p>
+
+  <h2>En qué fijarte</h2>
+  <ul>
+    <li>¿Se ve completo, sin textos cortados?</li>
+    <li>¿Responden bien los botones o las teclas?</li>
+    <li>¿Va fluido? ¿Se oyen la música y los efectos?</li>
+    <li>¿En qué nivel te atoraste o dejaste de jugar?</li>
+    <li>¿Entendiste qué ofrece el negocio?</li>
+  </ul>
+
+  <h2>Cuéntame cómo te fue</h2>
+  <form id="reporte">
+    <label for="equipo">¿Dónde jugaste?</label>
+    <select id="equipo"><option>Celular</option><option>Tablet</option><option>Computadora</option></select>
+    <label for="nivel">¿Hasta qué nivel llegaste?</label>
+    <select id="nivel"></select>
+    <label for="que">¿Qué falló o qué cambiarías?</label>
+    <textarea id="que" maxlength="1200" placeholder="Ejemplo: en el nivel 3 el botón de salto no respondió"></textarea>
+    <button class="boton wa" type="submit">Enviar por WhatsApp</button>
+    <p class="aviso" id="aviso" role="status"></p>
+  </form>
+  <p class="nota">Se abre WhatsApp con el mensaje escrito, junto con tu navegador y el tamaño de tu pantalla, que ayudan a encontrar la falla. No se envía nada hasta que tú pulses Enviar. <a href="https://jafloresmtz.github.io/planeacion-inteligente/privacidad.html">Aviso de privacidad</a>.</p>
+  <p class="nota">¿Tienes cuenta de GitHub? También puedes <a href="https://github.com/jafloresmtz/juego-planeacion-inteligente/issues/new/choose">reportarlo allí</a>.</p>
+  <footer>JA · jafloresmtz · Soluciones que resuelven.</footer>
+</main>
+<script type="module">
+  import { mostrarFirmaDev } from './firma.js';
+  const $ = (id) => document.getElementById(id);
+  $('nivel').append(...Array.from({ length: 10 }, (_, i) => new Option(`Nivel ${i + 1}`)), new Option('Lo terminé'));
+  const tactil = matchMedia('(pointer: coarse)').matches, corto = Math.min(screen.width, screen.height);
+  $('equipo').value = !tactil ? 'Computadora' : corto < 600 ? 'Celular' : 'Tablet';
+  $('reporte').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const que = $('que').value.trim();
+    if (!que) { $('aviso').textContent = 'Escribe qué viste. Si todo fue bien, pon «todo bien».'; $('que').focus(); return; }
+    const texto = `Hola, probé tu videojuego.\n\nEquipo: ${$('equipo').value}\nLlegué a: ${$('nivel').value}\nComentario: ${que}\n\nPantalla: ${innerWidth}×${innerHeight}\nNavegador: ${navigator.userAgent}`;
+    window.open(`https://wa.me/529613261477?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    $('aviso').textContent = 'Último paso: pulsa Enviar en WhatsApp. ¡Gracias!';
+  });
+  const CLAVE = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];
+  let va = 0;
+  addEventListener('keydown', (e) => {
+    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.ctrlKey && e.shiftKey && e.code === 'KeyJ') { e.preventDefault(); mostrarFirmaDev(); return; }
+    va = e.code === CLAVE[va] ? va + 1 : e.code === CLAVE[0] ? 1 : 0;
+    if (va === CLAVE.length) { va = 0; mostrarFirmaDev(); }
+  });
+</script>
+</body>
+</html>
