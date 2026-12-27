@@ -1,19 +1,44 @@
 name: Reportar un error
 description: Algo falló o se vio raro en el juego
 title: "Error: "
-labels: [bug]
+labels:
+  - bug
 body:
   - type: dropdown
     id: equipo
-    attributes: { label: ¿Dónde jugaste?, options: [Celular, Tablet, Computadora] }
-    validations: { required: true }
+    attributes:
+      label: "¿Dónde jugaste?"
+      options:
+        - Celular
+        - Tablet
+        - Computadora
+    validations:
+      required: true
   - type: input
     id: modelo
-    attributes: { label: Equipo y navegador, placeholder: "Ejemplo: Samsung A15, Chrome" }
+    attributes:
+      label: "Equipo y navegador"
+      placeholder: "Ejemplo: Samsung A15, Chrome"
   - type: dropdown
     id: nivel
-    attributes: { label: ¿En qué nivel?, options: ["Pantalla principal", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"] }
+    attributes:
+      label: "¿En qué nivel?"
+      options:
+        - Pantalla principal
+        - Nivel 1
+        - Nivel 2
+        - Nivel 3
+        - Nivel 4
+        - Nivel 5
+        - Nivel 6
+        - Nivel 7
+        - Nivel 8
+        - Nivel 9
+        - Nivel 10
   - type: textarea
     id: que
-    attributes: { label: ¿Qué pasó?, description: Cuenta qué hiciste, qué esperabas y qué ocurrió. Puedes arrastrar una captura. }
-    validations: { required: true }
+    attributes:
+      label: "¿Qué pasó?"
+      description: "Cuenta qué hiciste, qué esperabas y qué ocurrió. Puedes arrastrar una captura."
+    validations:
+      required: true
